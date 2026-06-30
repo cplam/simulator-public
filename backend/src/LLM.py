@@ -105,7 +105,7 @@ class LLM:
         try:
             self.client = OpenAI(
                 base_url=BASE_URL,
-                api_key="AIzaSyD6psSGdOWXjxY5VB_eAPS_XBdFBJFY6Ew",
+                api_key="sk-cKVHQJyATsiifYd95bDd471b49D1429f9aBb00Ee908fC524",  # Use your actual API key here
                 timeout=30.0  # Add 30 second timeout
             )
             print(f"[LLM] OpenAI client initialized successfully with model: {model_name}")

@@ -1,4 +1,5 @@
 # simulator
+Disclaimer: Sorry a lot for the API key without any balance 😔
 
 ## Getting Started
 
@@ -33,8 +34,8 @@
     ```
 3. Install Python dependencies:
     ```sh
-    python -m pip install --upgrade pip
-    python -m pip install -r requirements.txt
+    python3 -m pip install --upgrade pip
+    python3 -m pip install -r requirements.txt
     ```
 4. Start the backend server:
     ```sh
