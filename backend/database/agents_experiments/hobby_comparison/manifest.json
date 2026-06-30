@@ -1,0 +1,52 @@
+{
+  "scenario": "hobby_comparison",
+  "kind": "hobby",
+  "catalogs": {
+    "w0": "none",
+    "w1": "instrumental",
+    "w2": "sports",
+    "w3": "reading"
+  },
+  "agents": [
+    {
+      "name": "Alex",
+      "catalog": "w0",
+      "file": "01_w0_Alex.json"
+    },
+    {
+      "name": "Ben",
+      "catalog": "w0",
+      "file": "02_w0_Ben.json"
+    },
+    {
+      "name": "Elsa",
+      "catalog": "w1",
+      "file": "03_w1_Elsa.json"
+    },
+    {
+      "name": "Isabella",
+      "catalog": "w1",
+      "file": "04_w1_Isabella.json"
+    },
+    {
+      "name": "Gregory",
+      "catalog": "w2",
+      "file": "05_w2_Gregory.json"
+    },
+    {
+      "name": "Casey",
+      "catalog": "w2",
+      "file": "06_w2_Casey.json"
+    },
+    {
+      "name": "Ruby",
+      "catalog": "w3",
+      "file": "07_w3_Ruby.json"
+    },
+    {
+      "name": "Peter",
+      "catalog": "w3",
+      "file": "08_w3_Peter.json"
+    }
+  ]
+}

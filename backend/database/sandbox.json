@@ -1,0 +1,14 @@
+{
+    "starting_time": "2026-05-01 07:00",
+    "current_time": "2026-05-01 07:00",
+    "time_unit_minutes": 1,
+    "simulation_speed": 60.0,
+    "notification_gap": 30,
+    "minimum_tick_seconds": 0.05,
+    "time_broadcast_interval_ms": 100,
+    "movement_cooldown_ticks": 3,
+    "reset_agent_memory": true,
+    "reset_agent_relationships": false,
+    "spawn_all_same_position": false,
+    "generate_agent_log": true
+}

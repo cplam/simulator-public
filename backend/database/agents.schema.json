@@ -1,0 +1,136 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.com/agents.schema.json",
+  "title": "AgentsArray",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "user_id",
+      "name",
+      "age",
+      "personality",
+      "identity",
+      "hobbies",
+      "habits",
+      "goals",
+      "relationships",
+      "memory_stream",
+      "activity_state",
+      "conversation_state",
+      "movement_state",
+      "current_venue",
+      "current_position"
+    ],
+    "properties": {
+      "user_id": {"type": "integer", "minimum": 1},
+      "name": {"type": "string", "minLength": 1},
+      "age": {"type": "integer", "minimum": 0, "maximum": 120},
+      "personality": {
+        "type": "array",
+        "items": {"type": "string", "minLength": 1}
+      },
+      "identity": {"type": "string"},
+      "hobbies": {"type": "array", "items": {"type": "string"}},
+      "habits": {"type": "array", "items": {"type": "string"}},
+      "goals": {"type": "array", "items": {"type": "string"}},
+      "relationships": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "required": [
+            "relationship_score",
+            "relationship_type",
+            "information",
+            "collective memory description"
+          ],
+            "properties": {
+              "relationship_score": {"type": "number", "minimum": -1, "maximum": 1},
+              "relationship_type": {"type": "string"},
+              "information": {"type": "string"},
+              "collective memory description": {"type": "string"}
+            }
+        }
+      },
+      "memory_stream": {
+        "type": "object",
+        "required": ["short_term_memory", "long_term_memory"],
+        "properties": {
+          "short_term_memory": {
+            "type": "array",
+            "items": {"$ref": "#/definitions/memory_event"}
+          },
+          "long_term_memory": {
+            "type": "array",
+            "items": {"$ref": "#/definitions/memory_event"}
+          }
+        }
+      },
+      "activity_state": {
+        "type": "object",
+        "required": ["active", "activity_name", "duration", "start_time", "paused", "elapsed_minutes"],
+        "properties": {
+          "active": {"type": "boolean"},
+          "activity_name": {"type": ["string", "null"]},
+          "duration": {"type": ["number", "null"]},
+          "start_time": {"type": ["string", "null"]},
+          "paused": {"type": "boolean"},
+          "elapsed_minutes": {"type": "number"}
+        }
+      },
+      "conversation_state": {
+        "type": "object",
+        "required": ["active", "type", "conversation_id", "participants", "start_time", "message_count"],
+        "properties": {
+          "active": {"type": "boolean"},
+          "type": {"type": ["string", "null"]},
+          "conversation_id": {"type": ["string", "null"]},
+          "participants": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "start_time": {"type": ["string", "null"]},
+          "message_count": {"type": "integer", "minimum": 0}
+        }
+      },
+      "movement_state": {
+        "type": "object",
+        "required": ["active", "target_venue", "objective"],
+        "properties": {
+          "active": {"type": "boolean"},
+          "target_venue": {"type": ["string", "null"]},
+          "objective": {"type": ["string", "null"]}
+        }
+      },
+      "current_venue": {
+        "type": "object",
+        "required": ["area", "facility"],
+        "properties": {
+          "area": {"type": "string"},
+          "facility": {"type": "string"}
+        }
+      },
+      "current_position": {
+        "type": "array",
+        "items": {"type": "number"},
+        "minItems": 2,
+        "maxItems": 2
+      }
+    },
+    "additionalProperties": false
+  },
+  "definitions": {
+    "memory_event": {
+      "type": "object",
+      "required": ["timestamp", "details", "involved_agents", "importance", "happiness"],
+      "properties": {
+        "timestamp": {"type": "string"},
+        "details": {"type": "string"},
+        "involved_agents": {"type": "array", "items": {"type": "string"}},
+        "importance": {"type": "number"},
+        "happiness": {"type": "number"}
+      },
+      "additionalProperties": false
+    }
+  }
+}

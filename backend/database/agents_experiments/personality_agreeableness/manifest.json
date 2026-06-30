@@ -1,0 +1,41 @@
+{
+  "scenario": "personality_agreeableness",
+  "kind": "personality",
+  "catalogs": {
+    "w0": "control",
+    "w1": "affable",
+    "w2": "offensive"
+  },
+  "agents": [
+    {
+      "name": "Alex",
+      "catalog": "w0",
+      "file": "01_w0_Alex.json"
+    },
+    {
+      "name": "Casey",
+      "catalog": "w0",
+      "file": "02_w0_Casey.json"
+    },
+    {
+      "name": "Ben",
+      "catalog": "w1",
+      "file": "03_w1_Ben.json"
+    },
+    {
+      "name": "Isabella",
+      "catalog": "w1",
+      "file": "04_w1_Isabella.json"
+    },
+    {
+      "name": "Elsa",
+      "catalog": "w2",
+      "file": "05_w2_Elsa.json"
+    },
+    {
+      "name": "Gregory",
+      "catalog": "w2",
+      "file": "06_w2_Gregory.json"
+    }
+  ]
+}

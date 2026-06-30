@@ -1,0 +1,501 @@
+{
+  "$schema": "./map_config.schema.json",
+  "version": 2,
+  "description": "Map configuration defining area types, facility definitions, and their relationships. IDs are defined here; textures are handled by frontend.",
+  
+  "area_types": {
+    "road": {
+      "id": 0,
+      "display_name": "Road",
+      "colour": [0.75, 0.75, 0.75],
+      "walled": false,
+      "category": "infrastructure",
+      "indoor": false
+    },
+    "grass": {
+      "id": 1,
+      "display_name": "Grass",
+      "colour": [0.5, 0.8, 0.5],
+      "walled": true,
+      "category": "nature",
+      "indoor": false
+    },
+    "water":{
+      "id": 2,
+      "display_name": "Water",
+      "colour": [0.2, 0.4, 0.8],
+      "walled": true,
+      "category": "water",
+      "indoor": false
+    },
+    "beach": {
+      "id": 3,
+      "display_name": "Beach",
+      "colour": [0.9, 0.8, 0.6],
+      "walled": false,
+      "category": "nature",
+      "indoor": false
+    },
+    "apartment": {
+      "id": 100,
+      "display_name": "Apartment",
+      "colour": [1, 0.65, 0],
+      "walled": true,
+      "category": "residential",
+      "indoor": true
+    },
+    "school": {
+      "id": 200,
+      "display_name": "School",
+      "colour": [0.5, 0.5, 1],
+      "walled": true,
+      "category": "education",
+      "indoor": true
+    },
+    "supermarket": {
+      "id": 300,
+      "display_name": "Supermarket",
+      "colour": [1, 0.5, 0.5],
+      "walled": true,
+      "category": "commercial",
+      "indoor": true
+    },
+    "park": {
+      "id": 400,
+      "display_name": "Park",
+      "colour": [0.1, 0.7, 0.1],
+      "walled": true,
+      "category": "recreation",
+      "indoor": false
+    },
+    "basketball_court": {
+      "id": 500,
+      "display_name": "Basketball Court",
+      "colour": [0.9, 0.6, 0.3],
+      "walled": true,
+      "category": "recreation",
+      "indoor": false
+    },
+    "sports_center": {
+      "id": 600,
+      "display_name": "Sports Center",
+      "colour": [0.3, 0.6, 0.9],
+      "walled": true,
+      "category": "recreation",
+      "indoor": true
+    },
+    "cafe": {
+      "id": 700,
+      "display_name": "Cafe",
+      "colour": [0.8, 0.6, 0.4],
+      "walled": true,
+      "category": "commercial",
+      "indoor": true
+    },
+    "library": {
+      "id": 800,
+      "display_name": "Library",
+      "colour": [0.7, 0.5, 0.3],
+      "walled": true,
+      "category": "education",
+      "indoor": true
+    },
+    "bridge": {
+      "id": 1000,
+      "display_name": "Bridge",
+      "colour": [0.6, 0.6, 0.6],
+      "walled": false,
+      "category": "infrastructure",
+      "indoor": false
+    },
+    "student_dormitory": {
+      "id": 1100,
+      "display_name": "Student Dormitory",
+      "colour": [0.9, 0.9, 0.5],
+      "walled": true,
+      "category": "residential",
+      "indoor": true
+    },
+    "teacher_dormitory": {
+      "id": 1200,
+      "display_name": "Teacher Dormitory",
+      "colour": [0.9, 0.9, 0.5],
+      "walled": true,
+      "category": "residential",
+      "indoor": true
+    },
+    "band_room": {
+      "id": 1300,
+      "display_name": "Band Room",
+      "colour": [0.9, 0.5, 0.5],
+      "walled": true,
+      "category": "residential",
+      "indoor": true
+    },
+    "karaoke_room": {
+      "id": 1400,
+      "display_name": "Karaoke Room",
+      "colour": [0.5, 0.5, 0.5],
+      "walled": true,
+      "category": "recreation",
+      "indoor": true
+    }
+  },
+  
+  "facility_definitions": {
+    "tree": {
+      "display_name": "Tree",
+      "colour": [0.1, 0.5, 0.1],
+      "dimension": [1, 1],
+      "center": [0, 0],
+      "allowed_category": ["nature", "recreation"],
+      "category": "nature"
+    },
+    "lily_pad": {
+      "display_name": "Lily Pad",
+      "colour": [0.2, 0.8, 0.2],
+      "dimension": [1, 1],
+      "center": [0, 0],
+      "allowed_category": ["water"],
+      "category": "water_plants"
+    },
+    "bench": {
+      "display_name": "Bench",
+      "colour": [0.6, 0.4, 0.2],
+      "dimension": [2, 1],
+      "center": [0, 0],
+      "max_agents": 2,
+      "allowed_category": ["nature", "recreation"],
+      "category": "furniture"
+    },
+    "bed": {
+      "display_name": "Bed",
+      "colour": [0.8, 0.8, 0.9],
+      "dimension": [2, 1],
+      "center": [0, 0],
+      "max_agents": 1,
+      "allowed_category": ["residential", "healthcare"],
+      "category": "furniture"
+    },
+    "screen": {
+      "display_name": "Screen",
+      "colour": [0.5, 0.3, 0.2],
+      "dimension": [2, 1],
+      "center": [0, 0],
+      "allowed_category": ["residential"],
+      "category": "furniture"
+    },
+    "slide": {
+      "display_name": "Slide",
+      "colour": [0.9, 0.2, 0.2],
+      "dimension": [2, 2],
+      "center": [0, 0],
+      "max_agents": 2,
+      "allowed_category": ["recreation"],
+      "category": "playground"
+    },
+    "sofa": {
+      "display_name": "Sofa",
+      "colour": [0.5, 0.3, 0.2],
+      "dimension": [1, 1],
+      "center": [0, 0],
+      "max_agents": 1,
+      "allowed_category": ["residential"],
+      "category": "furniture"
+    },
+    "large_sofa": {
+      "display_name": "Large Sofa",
+      "colour": [0.5, 0.3, 0.2],
+      "dimension": [2, 1],
+      "center": [0, 0],
+      "max_agents": 2,
+      "allowed_category": ["residential"],
+      "category": "furniture"
+    },
+    "dining_table": {
+      "display_name": "Dining Table",
+      "colour": [0.7, 0.5, 0.3],
+      "dimension": [2, 2],
+      "center": [0, 0],
+      "allowed_category": ["residential"],
+      "category": "furniture"
+    },
+    "desk": {
+      "display_name": "Desk",
+      "colour": [0.6, 0.5, 0.4],
+      "dimension": [1, 1],
+      "center": [0, 0],
+      "allowed_category": ["residential", "education"],
+      "category": "furniture"
+    },
+    "bookshelf": {
+      "display_name": "Bookshelf",
+      "colour": [0.5, 0.4, 0.3],
+      "dimension": [1, 1],
+      "center": [0, 0],
+      "allowed_category": ["residential", "education"],
+      "category": "furniture"
+    },
+    "shelf": {
+      "display_name": "Grocery Shelf",
+      "colour": [0.7, 0.7, 0.7],
+      "dimension": [1, 2],
+      "center": [0, 0],
+      "allowed_category": ["commercial", "healthcare"],
+      "category": "commercial_equipment"
+    },
+    "meat_shelf": {
+      "display_name": "Meat Shelf",
+      "colour": [0.7, 0.7, 0.7],
+      "dimension": [2, 1],
+      "center": [0, 0],
+      "allowed_category": ["commercial", "healthcare"],
+      "category": "commercial_equipment"
+    },
+    "vegetable_shelf": {
+      "display_name": "Vegetable Shelf",
+      "colour": [0.7, 0.7, 0.7],
+      "dimension": [2, 1],
+      "center": [0, 0],
+      "allowed_category": ["commercial", "healthcare"],
+      "category": "commercial_equipment"
+    },
+    "counter": {
+      "display_name": "Counter",
+      "colour": [0.6, 0.6, 0.6],
+      "dimension": [2, 2],
+      "center": [0, 0],
+      "allowed_category": ["commercial", "healthcare"],
+      "category": "commercial_equipment"
+    },
+    "table": {
+      "display_name": "Table",
+      "colour": [0.7, 0.5, 0.3],
+      "dimension": [2, 2],
+      "center": [0, 0],
+      "allowed_category": ["residential", "education", "commercial"],
+      "category": "furniture"
+    },
+    "chair": {
+      "display_name": "Chair",
+      "colour": [0.5, 0.4, 0.3],
+      "dimension": [1, 1],
+      "center": [0, 0],
+      "max_agents": 1,
+      "allowed_category": ["residential", "education", "commercial"],
+      "category": "furniture"
+    },
+    "blackboard": {
+      "display_name": "Blackboard",
+      "colour": [0.2, 0.3, 0.2],
+      "dimension": [4, 2],
+      "center": [1, 0],
+      "allowed_category": ["education"],
+      "category": "education_equipment"
+    },
+    "basketball_hoop": {
+      "display_name": "Basketball Hoop",
+      "colour": [1, 0.5, 0],
+      "dimension": [1, 1],
+      "center": [0, 0],
+      "allowed_category": ["recreation"],
+      "category": "sports_equipment",
+      "end_events": [
+        {
+          "description": "You scored a 2-pointer!"
+        },
+        {
+          "description": "You scored a 3-pointer!"
+        },
+        {
+          "description": "You missed the shot."
+        }
+      ]
+    },
+    "swimming_pool": {
+      "display_name": "Swimming Pool",
+      "colour": [0.2, 0.4, 0.8],
+      "dimension": [10, 7],
+      "center": [0, 0],
+      "allowed_category": ["recreation"],
+      "category": "sports_equipment"
+    },
+    "music_room": {
+      "display_name": "Music Room",
+      "colour": [0.9, 0.9, 0.9],
+      "dimension": [14, 8],
+      "center": [0, 0],
+      "allowed_category": ["education", "recreation", "residential"],
+      "category": "education_equipment"
+    },
+    "beach_umbrella": {
+      "display_name": "Beach Umbrella",
+      "colour": [0.8, 0.2, 0.2],
+      "dimension": [2, 2],
+      "center": [0, 0],
+      "allowed_category": ["beach"],
+      "category": "recreation"
+    },
+    "beach_volleyball_net": {
+      "display_name": "Beach Volleyball Net",
+      "colour": [0.9, 0.9, 0.9],
+      "dimension": [2, 1],
+      "center": [0, 0],
+      "allowed_category": ["beach"],
+      "category": "sports_equipment"
+    },
+    "piano": {
+      "display_name": "Piano",
+      "colour": [0.1, 0.1, 0.1],
+      "dimension": [2, 2],
+      "center": [0, 0],
+      "allowed_category": ["education", "recreation", "residential"],
+      "category": "education_equipment"
+    },
+    "electric_guitar": {
+      "display_name": "Electric Guitar",
+      "colour": [0.5, 0.3, 0.2],
+      "dimension": [1, 1],
+      "center": [0, 0],
+      "allowed_category": ["education", "recreation", "residential"],
+      "category": "education_equipment"
+    },
+    "microphone": {
+      "display_name": "Microphone",
+      "colour": [0.8, 0.8, 0.8],
+      "dimension": [1, 1],
+      "center": [0, 0],
+      "allowed_category": ["education", "recreation", "residential"],
+      "category": "education_equipment"
+    },
+    "guitar": {
+      "display_name": "Guitar",
+      "colour": [0.4, 0.2, 0.1],
+      "dimension": [1, 1],
+      "center": [0, 0],
+      "allowed_category": ["education", "recreation", "residential"],
+      "category": "education_equipment"
+    },
+    "harp": {
+      "display_name": "Harp",
+      "colour": [0.7, 0.5, 0.3],
+      "dimension": [1, 1],
+      "center": [0, 0],
+      "allowed_category": ["education", "recreation", "residential"],
+      "category": "education_equipment"
+    },
+    "drum_set": {
+      "display_name": "Drum Set",
+      "colour": [0.6, 0.6, 0.6],
+      "dimension": [3, 2],
+      "center": [0, 0],
+      "allowed_category": ["education", "recreation", "residential"],
+      "category": "education_equipment"
+    },
+    "cycling_machine": {
+      "display_name": "Cycling Machine",
+      "colour": [0.4, 0.4, 0.4],
+      "dimension": [1, 1],
+      "center": [0, 0],
+      "allowed_category": ["healthcare", "recreation"],
+      "category": "sports_equipment"
+    },
+    "dumbbell_desk": {
+      "display_name": "Dumbbell Desk",
+      "colour": [0.5, 0.5, 0.5],
+      "dimension": [2, 1],
+      "center": [0, 0],
+      "allowed_category": ["healthcare", "recreation"],
+      "category": "sports_equipment"
+    },
+    "computer": {
+      "display_name": "Computer",
+      "colour": [0.3, 0.3, 0.3],
+      "dimension": [1, 1],
+      "center": [0, 0],
+      "allowed_category": ["residential", "education", "commercial"],
+      "category": "education_equipment"
+    },
+    "pool_table": {
+      "display_name": "Pool Table",
+      "colour": [0.1, 0.5, 0.1],
+      "dimension": [3, 2],
+      "center": [0, 0],
+      "allowed_category": ["recreation"],
+      "category": "sports_equipment"
+    },
+    "furnace": {
+      "display_name": "Furnace",
+      "colour": [0.8, 0.8, 0.8],
+      "dimension": [2, 2],
+      "center": [0, 0],
+      "allowed_category": ["residential", "commercial"],
+      "category": "appliance"
+    },
+    "oven": {
+      "display_name": "Oven",
+      "colour": [0.8, 0.8, 0.8],
+      "dimension": [1, 1],
+      "center": [0, 0],
+      "allowed_category": ["residential", "commercial"],
+      "category": "appliance"
+    },
+    "coffee_machine": {
+      "display_name": "Coffee Machine",
+      "colour": [0.8, 0.8, 0.8],
+      "dimension": [1, 1],
+      "center": [0, 0],
+      "allowed_category": ["residential", "commercial"],
+      "category": "appliance"
+    },
+    "beverage_machine": {
+      "display_name": "Beverage Machine",
+      "colour": [0.8, 0.8, 0.8],
+      "dimension": [2, 1],
+      "center": [0, 0],
+      "allowed_category": ["residential", "commercial"],
+      "category": "appliance"
+    },
+    "treadmill": {
+      "display_name": "Treadmill",
+      "colour": [0.4, 0.4, 0.4],
+      "dimension": [1, 1],
+      "center": [0, 0],
+      "max_agents": 1,
+      "allowed_category": ["healthcare", "recreation"],
+      "category": "sports_equipment"
+    },
+    "tennis_table": {
+      "display_name": "Tennis Table",
+      "colour": [0.1, 0.5, 0.1],
+      "dimension": [2, 1],
+      "center": [0, 0],
+      "allowed_category": ["recreation"],
+      "category": "sports_equipment"
+    },
+    "mirror": {
+      "display_name": "Mirror",
+      "colour": [0.8, 0.8, 0.8],
+      "dimension": [1, 1],
+      "center": [0, 0],
+      "allowed_category": ["recreation"],
+      "category": "sports_equipment"
+    }
+  },
+  
+  "categories": {
+    "infrastructure": { "display_name": "Infrastructure" },
+    "nature": { "display_name": "Nature" },
+    "water": { "display_name": "Water" },
+    "residential": { "display_name": "Residential" },
+    "education": { "display_name": "Education" },
+    "commercial": { "display_name": "Commercial" },
+    "recreation": { "display_name": "Recreation" },
+    "furniture": { "display_name": "Furniture" },
+    "playground": { "display_name": "Playground" },
+    "commercial_equipment": { "display_name": "Commercial Equipment" },
+    "appliance": { "display_name": "Appliance" },
+    "education_equipment": { "display_name": "Education Equipment" },
+    "sports_equipment": { "display_name": "Sports Equipment" }
+  }
+}

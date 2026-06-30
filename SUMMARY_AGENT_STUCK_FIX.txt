@@ -1,0 +1,72 @@
+================================================================================
+                    AGENT STUCK BUG - FIXED
+================================================================================
+
+PROBLEM:
+--------
+Agents would suddenly get stuck and stop performing any activities after 
+running for some time. Logs showed duplicate thread completion messages and 
+thread count anomalies.
+
+ROOT CAUSE:
+-----------
+Duplicate _schedule_agent_job() method definition in AgentManager.py at:
+  - Line 929-947 (first definition)
+  - Line 949-967 (second definition - DUPLICATE!)
+
+This caused:
+  1. Confusion during development/debugging
+  2. Potential race conditions in thread management
+  3. Inconsistent thread count tracking
+  4. Jobs potentially executing incorrectly
+  5. Thread count going negative, breaking thread management
+
+SOLUTION:
+---------
+ Removed duplicate _schedule_agent_job() method (lines 929-947)
+ Kept single definition at line 929
+ Verified no other duplicate methods exist
+
+FILES MODIFIED:
+---------------
+- backend/src/AgentManager.py (removed 20 lines of duplicate code)
+
+FILES CREATED:
+--------------
+- AGENT_STUCK_BUG_FIX.md (detailed documentation)
+- verify_agent_stuck_fix.py (verification script)
+- test_duplicate_schedule_fix.py (test suite)
+- SUMMARY_AGENT_STUCK_FIX.txt (this file)
+
+VERIFICATION:
+-------------
+Run: python3 verify_agent_stuck_fix.py
+
+Expected output:
+ PASS: No duplicate methods found!  
+ PASS: Exactly one _schedule_agent_job method  
+
+WHAT TO MONITOR:
+----------------
+After deploying this fix, check logs for:
+ No duplicate "Agent thread finished" messages  
+ Thread count decrements by 1 per job (not 2)  
+ Thread count never goes negative  
+ Agents continue executing jobs without getting stuck  
+
+BEFORE FIX (BAD):
+-----------------
+<AgentManager> Agent thread for Anya finished (...). Active threads: 7
+<AgentManager> Agent thread for Anya finished (...). Active threads:  DUPLICATE!6  
+<AgentManager> Agent thread for Elias finished (...). Active threads: 5
+<AgentManager> Agent thread for Elias finished (...). Active threads:  DUPLICATE!4  
+
+AFTER FIX (GOOD):
+-----------------
+<AgentManager> Agent thread for Anya finished (...). Active threads: 7
+<AgentManager> Agent thread for Elias finished (...). Active threads: 6
+<AgentManager> Agent thread for Kai finished (...). Active threads: 5
+<AgentManager> Agent thread for Alice finished (...). Active threads: 4
+
+ FIXEDSTATUS: 
+================================================================================

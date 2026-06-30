@@ -1,0 +1,56 @@
+/* Theme: main #03045e, sub #ededf3, accent #f4c430 (60-30-10) */
+*{box-sizing:border-box}
+html,body{height:100%; background:#ffffff}
+body{
+    margin:0;
+    /* Use gradient so overscroll behind sidebar stays blue */
+    background: linear-gradient(to right, #03045e 0, #03045e 280px, #ffffff 280px, #ffffff 100%);
+    color:#111827;
+    font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+}
+a{color:#111827;text-decoration:none}
+
+.app{display:flex; height:100vh; overflow:hidden; background:#ffffff}
+.sidebar{width:280px; background:#03045e; color:#ededf3; position:relative; overflow:auto; overscroll-behavior:contain}
+/* Thick vertical white separator between sidebar and main */
+.sidebar::after{content:""; position:absolute; right:0; top:0; bottom:0; width:4px; background:#ffffff}
+
+/* Thin horizontal grey line at 1/6 viewport height, spanning from separator to right edge */
+.main{flex:1; display:flex; flex-direction:column; background:#ffffff; overscroll-behavior:contain}
+/* Sticky top reserved (non-scrolling). Keep 1/8 viewport height */
+.top-reserved{position:sticky; top:0; z-index:5; height:12.5vh; min-height:64px; background:transparent}
+/* Yellow thicker line at the bottom of reserved area (so it sits ~1/8 viewport from top) */
+.top-reserved{position:sticky}
+.top-reserved::after{content:""; position:absolute; left:4px; right:0; bottom:0; height:5px; background:#f4c430}
+/* Main scroll area below reserved space */
+.content{flex:1; overflow:auto; padding:24px}
+
+/* Sidebar categories (accordion) */
+.cat-block{position:relative; padding-bottom:8px}
+.cat-block::after{content:""; display:block; height:4px; width:80%; background:#f4c430; margin:8px auto}
+.category{width:100%; text-align:left; padding:14px 16px; background:transparent; color:#ededf3; border:none; font-size:20px; font-weight:700; cursor:pointer; display:flex; align-items:center; gap:8px}
+.category::before{content:"\25BC"; font-size:12px; transform:rotate(0deg); transition:transform .2s ease}
+.cat-block.expanded > .category::before{transform:rotate(180deg)}
+.category:hover,.category[aria-expanded="true"]{background:rgba(237,237,243,.12)}
+.subitems{list-style:none; margin:0; padding:0 0 8px 24px; display:none} /* indent by one tab (approx) */
+.cat-block.expanded .subitems{display:block}
+.subitems li{border-top:1px solid #d1d5db; background:#03045e}
+.subitems a{display:block; padding:10px 16px; color:#ededf3}
+.subitems a:hover,.subitems a.active{background:rgba(237,237,243,.12)}
+
+.content-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:12px}
+.content-header .title h1{margin:0 0 6px 0;font-size:20px}
+.content-header .subtitle{opacity:.8}
+.content-header code{background:#f9fafb;padding:2px 6px;border:1px solid #e5e7eb;border-radius:6px}
+.content-header .actions .btn{padding:6px 10px;border:1px solid #d1d5db;border-radius:6px;background:#e5e7eb;color:#000;cursor:pointer}
+.content-header .actions button[disabled]{opacity:.6;cursor:not-allowed}
+.content-header .actions .btn:hover:not([disabled]){background:#d1d5db}
+
+.output{margin-top:16px;background:#ffffff;border:1px solid #e5e7eb;border-radius:8px;padding:16px;color:#111827}
+.output pre{margin:0;white-space:pre-wrap;word-break:break-word}
+.output .placeholder{opacity:.7}
+.meta{display:flex;gap:12px;margin-bottom:8px;opacity:.9;color:#111827}
+.meta .badge{padding:2px 6px;border:1px solid #e5e7eb;border-radius:6px;background:#f9fafb;color:#111827}
+.value-highlight{color:#f4c430}
+.loading{color:#f4c430}
+.error{color:#f4c430}

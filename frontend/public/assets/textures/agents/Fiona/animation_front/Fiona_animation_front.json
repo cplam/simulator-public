@@ -1,0 +1,53 @@
+{ "compressionlevel":-1,
+ "height":2,
+ "infinite":false,
+ "layers":[
+        {
+         "data":[216,
+            883],
+         "height":2,
+         "id":1,
+         "name":"Tile Layer 1",
+         "opacity":1,
+         "type":"tilelayer",
+         "visible":true,
+         "width":1,
+         "x":0,
+         "y":0
+        }],
+ "nextlayerid":2,
+ "nextobjectid":1,
+ "orientation":"orthogonal",
+ "renderorder":"right-down",
+ "tiledversion":"1.12.1",
+ "tileheight":16,
+ "tilesets":[
+        {
+         "firstgid":1,
+         "source":"..\/Fiona.tsx"
+        },
+    
+        {
+         "firstgid":865,
+         "source":"..\/animation_right\/Fiona_animation_right.tsx"
+        },
+    
+        {
+         "firstgid":871,
+         "source":"..\/animation_left\/Fiona_animation_left.tsx"
+        },
+    
+        {
+         "firstgid":877,
+         "source":"..\/animation_back\/Fiona_animation_back.tsx"
+        },
+    
+        {
+         "firstgid":883,
+         "source":"Fiona_animation_front.tsx"
+        }],
+ "tilewidth":16,
+ "type":"map",
+ "version":"1.10",
+ "width":1
+}

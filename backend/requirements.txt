@@ -1,0 +1,17 @@
+flask
+flask-sock
+simple-websocket
+sentence-transformers
+scikit-learn
+tqdm
+numpy
+tf-keras
+jsonschema
+flask-cors
+Pillow
+chardet
+datetime
+openai
+aiohttp
+matplotlib
+pyparsing

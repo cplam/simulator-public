@@ -1,0 +1,52 @@
+{
+  "user_id": 1002,
+  "name": "Casey",
+  "age": 14,
+  "gender": "female",
+  "personality": [],
+  "identity": "student",
+  "hobbies": [
+    "reading"
+  ],
+  "habits": [
+    "study 2 times a week at the library",
+    "attend school on weekdays from 9am to 12pm"
+  ],
+  "goals": [
+    "to meet more friends"
+  ],
+  "relationships": {},
+  "todo": "1. Attend school during daytime.",
+  "memory_stream": {
+    "short_term_memory": [],
+    "long_term_memory": []
+  },
+  "action_icon": "S",
+  "activity_state": {
+    "active": false,
+    "activity_name": "idle",
+    "duration": 0,
+    "start_time": 0,
+    "paused": false,
+    "waiting": false,
+    "involved_agents": [],
+    "elapsed_minutes": 0,
+    "remaining_minutes": 0,
+    "progress_percent": 0
+  },
+  "conversation_state": {
+    "active": false,
+    "conversation_id": null,
+    "turn": null,
+    "paused": false
+  },
+  "current_venue": {},
+  "cot_enabled": true,
+  "movement_state": {
+    "active": false,
+    "target_venue": null,
+    "objective": null,
+    "paused": false
+  },
+  "scenario_catalog": "w0"
+}

@@ -1,0 +1,43 @@
+{
+  "personality_social_openness": {
+    "scenario": "personality_social_openness",
+    "kind": "personality",
+    "catalogs": {
+      "w0": "control",
+      "w1": "introvert",
+      "w2": "extrovert"
+    },
+    "agents": [
+      {
+        "name": "Alex",
+        "catalog": "w0",
+        "file": "01_w0_Alex.json"
+      },
+      {
+        "name": "Casey",
+        "catalog": "w0",
+        "file": "02_w0_Casey.json"
+      },
+      {
+        "name": "Iris",
+        "catalog": "w1",
+        "file": "03_w1_Iris.json"
+      },
+      {
+        "name": "Isaac",
+        "catalog": "w1",
+        "file": "04_w1_Isaac.json"
+      },
+      {
+        "name": "Ella",
+        "catalog": "w2",
+        "file": "05_w2_Ella.json"
+      },
+      {
+        "name": "Ethan",
+        "catalog": "w2",
+        "file": "06_w2_Ethan.json"
+      }
+    ]
+  }
+}

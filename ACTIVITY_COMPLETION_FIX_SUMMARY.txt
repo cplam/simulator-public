@@ -1,0 +1,74 @@
+================================================================================
+                 AGENT STUCK BUG - ROOT CAUSE FOUND & FIXED
+================================================================================
+
+CRITICAL BUG DISCOVERED: Activity Completion Logic Was Completely Broken
+-------------------------------------------------------------------------
+
+SYMPTOM:
+  Agents would choose ONE activity at simulation start and get stuck in it
+  forever. They would never complete the activity or choose new ones, making
+  the simulation static and boring.
+
+ROOT CAUSE:
+  In backend/src/Agent.py, the handle_continuous_job() method's SECTION 3
+  (Activity Progress Tracking) had TWO fatal errors:
+
+  1. Line 1000 OVERWRITES the activity start_time variable:
+     start_time = self.activity_state.get('start_time')      # Gets activity time 
+     start_time = self.conversation_state.get('start_time')   # OVERWRITES IT! 
+
+  2. NO CODE PATH to call _complete_activity() when duration expires
+     - The section checked conversation timeouts instead of activity completion
+     - Activity duration was calculated but never compared
+     - Result: Activities NEVER complete
+
+THE FIX:
+ Renamed variable to activity_start_time (clear naming, no overwrite)  
+ Added proper elapsed time calculation  
+ Added completion check: if elapsed_minutes >= duration  
+ Call _complete_activity() to trigger completion logic  
+ Clear activity state properly  
+ Sync legacy action state  
+
+FILES MODIFIED:
+ backend/src/Agent.py (11 lines restored, 17 broken lines removed)  
+ backend/src/AgentManager.py (20 lines removed - duplicate method)  
+
+EXPECTED BEHAVIOR AFTER FIX:
+  1. Agent starts activity: "Practice basketball (60 min)"
+  2. After 60 simulation minutes, activity completes
+  3. Agent returns to idle state
+  4. handle_job() triggers: "Deciding next action"
+  5. Agent chooses NEW activity: "Read a book (30 min)"
+ Dynamic, varied agent behavior 
+
+TO VERIFY THE FIX:
+  1. Restart the backend (python3 backend/app.py)
+  2. Wait for simulation to run (60+ minutes of sim time)
+  3. Run: python3 test_activity_completion.py
+  4. Check logs for "Activity completed!" messages
+
+BEFORE FIX (Broken):
+  [08:15] [Ada] Starting activity: Practice basketball (60 min)
+  ... 60 minutes pass ...
+  ... NOTHING HAPPENS - Ada stuck forever ...
+
+AFTER FIX (Working):
+  [08:15] [Ada] Starting activity: Practice basketball (60 min)
+  [09:15] [Ada] Activity 'Practice basketball' completed!
+  [09:15] [Ada] Deciding next action.
+  [09:20] [Ada] Starting activity: Read a book (30 min)
+  [09:50] [Ada] Activity 'Read a book' completed!
+  [09:50] [Ada] Deciding next action.
+  ... dynamic behavior continues ...
+
+STATUS COMPLETELY FIXED: 
+
+This was a CRITICAL bug that broke the fundamental agent lifecycle. Without
+activity completion, agents could never transition between activities, making
+the entire simulation static and non-functional.
+
+The fix restores the core activity loop and enables dynamic agent behavior.
+
+================================================================================

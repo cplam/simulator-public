@@ -1,0 +1,75 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e4]:
+  - generic [ref=e5]:
+    - generic [ref=e6]:
+      - generic [ref=e7]: FPS
+      - generic [ref=e8]: "-"
+    - generic [ref=e9]:
+      - generic [ref=e10]: Zoom
+      - generic [ref=e11]: "-"
+    - generic [ref=e12]:
+      - generic [ref=e13]: LoD Mode
+      - generic [ref=e14]: "-"
+    - 'button "Debug Inspector: OFF" [ref=e15] [cursor=pointer]'
+    - generic [ref=e16]:
+      - generic [ref=e17]: Day Cycle
+      - generic [ref=e18]:
+        - generic [ref=e19]: Phase
+        - generic [ref=e20]: "--"
+      - generic [ref=e21]:
+        - generic [ref=e22]: Sunrise
+        - generic [ref=e23]: "--"
+      - generic [ref=e24]:
+        - generic [ref=e25]: Sunset
+        - generic [ref=e26]: "--"
+  - generic [ref=e27]:
+    - button "Open settings" [ref=e28] [cursor=pointer]
+    - button "Open agents list" [ref=e34] [cursor=pointer]
+    - button "Open relationship web" [ref=e38] [cursor=pointer]
+    - button "Open conversations" [ref=e46] [cursor=pointer]
+  - generic [ref=e52]:
+    - generic [ref=e53]:
+      - generic [ref=e55]:
+        - generic [ref=e56]: World Time
+        - generic [ref=e57]: "-"
+      - generic [ref=e59]:
+        - generic [ref=e60]: Weather
+        - generic [ref=e61]: "--"
+        - generic [ref=e62]: "--"
+    - generic [ref=e63]:
+      - generic [ref=e64]: Simulation
+      - generic [ref=e65]:
+        - generic [ref=e66]: Running
+        - button "Pause world simulation" [ref=e67]
+  - generic [ref=e68]:
+    - text: Disconnected from backend (websocket).
+    - generic [ref=e69]: Trying to reconnect... refresh page if persists.
+  - generic [ref=e71]:
+    - generic [ref=e72]:
+      - button "Return to list" [ref=e73] [cursor=pointer]:
+        - img [ref=e74]
+      - generic [ref=e76]:
+        - button "Center" [ref=e77] [cursor=pointer]
+        - button "Track" [ref=e78] [cursor=pointer]
+        - button "<" [ref=e79] [cursor=pointer]
+        - button ">" [ref=e80] [cursor=pointer]
+      - button "✕" [ref=e81] [cursor=pointer]
+    - generic [ref=e82]:
+      - button "Information" [ref=e83] [cursor=pointer]
+      - button "Plan" [active] [ref=e84] [cursor=pointer]
+      - button "Memory Stream" [ref=e85] [cursor=pointer]
+      - button "Relationship" [ref=e86] [cursor=pointer]
+      - button "Conversations" [ref=e87] [cursor=pointer]
+      - button "Interview" [ref=e88] [cursor=pointer]
+    - generic [ref=e89]:
+      - generic [ref=e91]:
+        - generic [ref=e92]: Agent 7 — Todo List
+        - list [ref=e94]:
+          - listitem [ref=e95]: Finish report
+          - listitem [ref=e96]: Jogging
+      - generic [ref=e97]:
+        - generic [ref=e98]: Photo
+        - generic [ref=e99]: Maya
+```

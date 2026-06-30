@@ -1,0 +1,17 @@
+[
+  {
+    "label": "World Status",
+    "items": [
+      { "label": "Time", "endpoint": "/api/worldstatus/time" },
+      { "label": "Weather", "endpoint": "/api/worldstatus/weather" },
+      { "label": "World Map", "endpoint": "/api/worldstatus/world-map" }
+    ]
+  },
+  {
+    "label": "Agent",
+    "items": [
+      { "label": "Agent 1", "endpoint": "/api/agent/1" },
+      { "label": "Agent Manager Stream", "endpoint": "/api/agent/manager/time/ws", "method": "WS" }
+    ]
+  }
+]

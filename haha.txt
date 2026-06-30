@@ -1,0 +1,35 @@
+Criteria 
+Clarity and relevance requirement
+The language is clear and expressive. The reader can create a mental picture of the situation being described. Abstract concepts are explained accurately. The reflection shows tremendous thought and effort. The learning experience being reflected upon is relevant and meaningful
+
+Analysis and Self-Criticism requirement
+
+The reflection moves beyond simple description of the experience to an analysis of how the experience contributed to student understanding of self, others, and/or other concepts. It demonstrates ability of the student to question their own biases, stereotypes, preconceptions, and/or assumptions and define new modes of thinking as a result.
+
+seminar content:
+
+Huawei
+what huawei do
+ict infrastructure and smart device
+1000+ employee in hongkong
+I am especially interested in the ict infrastructure, cloud computing and health devices of huawei
+
+i learnt that ict infrastructure construction can be either public carriers and enterprises
+i am excited to meet salespeople, product managers and service engineers
+
+one thing impressive about big companies is that they put 10% revenue in r and d
+ai is very popular nowadays, and tech dragons need to follow the trend by developing related infrastrue like ai cloud solutions, data centers, cantnonese llm and more.
+
+this talk gives many potential pathway visions to me who are about to graduate
+
+ai infrastructure:
+help to custom client' own llm model
+preview and trained ai model in huawei
+great opportunity to learn ai stuff
+e.g. weather forecast
+
+if like program-> huawei provide cloud data centers
+- help client build custom cloud
+
+
+sass

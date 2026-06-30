@@ -1,0 +1,48 @@
+{ "compressionlevel":-1,
+ "height":2,
+ "infinite":false,
+ "layers":[
+        {
+         "data":[248,
+            2309],
+         "height":2,
+         "id":1,
+         "name":"Tile Layer 1",
+         "opacity":1,
+         "type":"tilelayer",
+         "visible":true,
+         "width":1,
+         "x":0,
+         "y":0
+        }],
+ "nextlayerid":2,
+ "nextobjectid":1,
+ "orientation":"orthogonal",
+ "renderorder":"right-down",
+ "tiledversion":"1.12.1",
+ "tileheight":16,
+ "tilesets":[
+        {
+         "firstgid":1,
+         "source":"..\/Helen.tsx"
+        },
+    
+        {
+         "firstgid":2297,
+         "source":"..\/animation_right\/Helen_animation_right.tsx"
+        },
+    
+        {
+         "firstgid":2303,
+         "source":"..\/animation_left\/Helen_animation_left.tsx"
+        },
+    
+        {
+         "firstgid":2309,
+         "source":"Helen_animation_back.tsx"
+        }],
+ "tilewidth":16,
+ "type":"map",
+ "version":"1.10",
+ "width":1
+}
